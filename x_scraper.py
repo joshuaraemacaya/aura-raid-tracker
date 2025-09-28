@@ -117,8 +117,8 @@ def main():
         login_to_x(driver, config["username"], config["password"])
 
         post_data = {}
-        for post_url in config["post_links"]:
-            print(f"Processing: {post_url}")
+        for num, post_url in enumerate(config["post_links"]):
+            print(f"Processing link numebr {num+1}: {post_url}")
             usernames = get_likes_and_replies(driver, post_url)
             users.append(usernames)
             post_data[post_url] = usernames
